@@ -1,0 +1,5 @@
+# Optional extras. The system runs without them, using offline fallbacks.
+# GRU backend for the Layer-1 classifier (then set L1_BACKEND=gru):
+torch>=2.2
+# all-MiniLM-L6-v2 embeddings for the knowledge base (downloads the model on first use):
+sentence-transformers>=3.0

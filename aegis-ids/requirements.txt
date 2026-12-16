@@ -1,0 +1,20 @@
+# Core
+pydantic>=2.7,<3
+pydantic-settings>=2.3,<3
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+# XGBoost: the small CPU-only build on Windows and Linux. There is no xgboost-cpu
+# wheel for macOS; the regular macOS package is already CPU-only (needs: brew install libomp).
+xgboost-cpu>=2.1; sys_platform != "darwin"
+xgboost>=2.1; sys_platform == "darwin"
+# Agents
+langgraph>=0.2
+chromadb>=1.0
+anthropic>=0.40
+openai>=1.50
+# UI and evaluation
+streamlit>=1.38
+matplotlib>=3.8
+# Tests
+pytest>=8.0

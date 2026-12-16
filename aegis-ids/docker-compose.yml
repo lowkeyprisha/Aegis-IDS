@@ -1,0 +1,15 @@
+services:
+  dashboard:
+    build: .
+    ports: ["8501:8501"]
+    env_file: [.env]
+    volumes: ["aegis-data:/app/data", "aegis-models:/app/models"]
+  reporter:
+    build: .
+    env_file: [.env]
+    volumes: ["aegis-data:/app/data", "aegis-models:/app/models"]
+    command: ["sh", "-c", "until [ -f models/active.json ]; do sleep 5; done; python -m scripts.run_reporter --every 300"]
+    depends_on: [dashboard]
+volumes:
+  aegis-data:
+  aegis-models:

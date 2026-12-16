@@ -1,0 +1,198 @@
+{
+  "flows": 3996,
+  "detection_baseline_closed_set": {
+    "precision": 0.9751,
+    "recall": 0.5892,
+    "f1": 0.7345,
+    "false_positive_rate": 0.015
+  },
+  "detection_aegis": {
+    "precision": 0.9909,
+    "recall": 0.9274,
+    "f1": 0.9581,
+    "false_positive_rate": 0.0085
+  },
+  "family_f1": {
+    "BOTNET_C2": {
+      "baseline": 1.0,
+      "aegis": 1.0
+    },
+    "BRUTE_FORCE": {
+      "baseline": 0.5695,
+      "aegis": 0.9508
+    },
+    "DOS_FLOOD": {
+      "baseline": 0.6944,
+      "aegis": 0.8477
+    },
+    "NORMAL": {
+      "baseline": 0.8225,
+      "aegis": 0.9608
+    },
+    "PORTSCAN": {
+      "baseline": 1.0,
+      "aegis": 0.997
+    },
+    "SLOW_RATE_DOS": {
+      "baseline": 0.9181,
+      "aegis": 0.9665
+    },
+    "WEB_ATTACK": {
+      "baseline": 0.0,
+      "aegis": 0.0
+    }
+  },
+  "family_macro_f1": {
+    "baseline": 0.7149,
+    "aegis": 0.8175
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.3,
+      "auto_label_rate_pct": 99.67,
+      "precision_pct": 91.27
+    },
+    {
+      "threshold": 0.35,
+      "auto_label_rate_pct": 98.66,
+      "precision_pct": 91.97
+    },
+    {
+      "threshold": 0.4,
+      "auto_label_rate_pct": 98.66,
+      "precision_pct": 91.97
+    },
+    {
+      "threshold": 0.45,
+      "auto_label_rate_pct": 98.21,
+      "precision_pct": 92.39
+    },
+    {
+      "threshold": 0.5,
+      "auto_label_rate_pct": 95.65,
+      "precision_pct": 92.42
+    },
+    {
+      "threshold": 0.55,
+      "auto_label_rate_pct": 95.65,
+      "precision_pct": 92.42
+    },
+    {
+      "threshold": 0.6,
+      "auto_label_rate_pct": 69.98,
+      "precision_pct": 95.53
+    },
+    {
+      "threshold": 0.65,
+      "auto_label_rate_pct": 68.97,
+      "precision_pct": 95.95
+    },
+    {
+      "threshold": 0.7,
+      "auto_label_rate_pct": 68.3,
+      "precision_pct": 96.08
+    },
+    {
+      "threshold": 0.75,
+      "auto_label_rate_pct": 68.19,
+      "precision_pct": 96.07
+    },
+    {
+      "threshold": 0.8,
+      "auto_label_rate_pct": 67.41,
+      "precision_pct": 96.03
+    },
+    {
+      "threshold": 0.85,
+      "auto_label_rate_pct": 56.81,
+      "precision_pct": 99.41
+    },
+    {
+      "threshold": 0.9,
+      "auto_label_rate_pct": 55.36,
+      "precision_pct": 99.4
+    },
+    {
+      "threshold": 0.95,
+      "auto_label_rate_pct": 55.36,
+      "precision_pct": 99.4
+    }
+  ],
+  "human_review": {
+    "expert_labels_everything": 896,
+    "aegis": 285,
+    "reduction_pct": 68.19
+  },
+  "zero_day": {
+    "DOS_SLOWHTTPTEST": {
+      "baseline_flagged_pct": 74.8,
+      "aegis_flagged_pct": 98.4,
+      "aegis_correct_family_pct": 90.0
+    },
+    "FTP_PATATOR": {
+      "baseline_flagged_pct": 0.0,
+      "aegis_flagged_pct": 85.6,
+      "aegis_correct_family_pct": 84.8
+    },
+    "DOS_GOLDENEYE": {
+      "baseline_flagged_pct": 0.0,
+      "aegis_flagged_pct": 74.4,
+      "aegis_correct_family_pct": 52.0
+    },
+    "WEB_BRUTEFORCE": {
+      "baseline_flagged_pct": 0.0,
+      "aegis_flagged_pct": 84.8,
+      "aegis_correct_family_pct": 0.0
+    }
+  },
+  "latency": {
+    "triage": {
+      "mean_ms": 3.47,
+      "p95_ms": 4.675,
+      "flows": 3996
+    },
+    "investigator": {
+      "mean_ms": 6.171,
+      "p95_ms": 8.78,
+      "flows": 896
+    },
+    "responder": {
+      "mean_ms": 1.245,
+      "p95_ms": 1.913,
+      "flows": 1583
+    }
+  },
+  "setup": {
+    "backend": "xgb",
+    "reasoner": "offline",
+    "embedder": "hash",
+    "model_holdout_metrics": {
+      "n": 4000,
+      "accuracy": 0.9945,
+      "macro_f1": 0.9945,
+      "per_class_f1": {
+        "BOTNET": 1.0,
+        "DDOS": 1.0,
+        "DOS_HULK": 0.9673,
+        "DOS_SLOWLORIS": 1.0,
+        "NORMAL": 0.9945,
+        "PORTSCAN": 1.0,
+        "SSH_PATATOR": 1.0
+      },
+      "known_rejected_as_unknown": 0.0318,
+      "open_set_accuracy": 0.9665
+    },
+    "selected_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Length of Fwd Packets",
+      "Fwd Packet Length Mean",
+      "Bwd Packet Length Mean",
+      "Flow Packets/s",
+      "Active Mean",
+      "Packet Length Mean",
+      "Packet Length Std"
+    ],
+    "data": "synthetic"
+  }
+}
